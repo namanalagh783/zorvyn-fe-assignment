@@ -1,15 +1,110 @@
 # Finance Dashboard
 
-A clean, minimal finance dashboard built with React and Tailwind CSS. Designed to help users track financial activity, explore transactions, and understand spending patterns.
+A clean, minimal finance dashboard for tracking financial activity, exploring transactions, and understanding spending patterns. Built with React and Tailwind CSS.
+
+**Live Demo:** [[https://zorvyn-fe-assignment-umber.vercel.app/](https://zorvyn-fe-assignment-umber.vercel.app/)]  
+**Repository:** [[https://github.com/namanalagh783/zorvyn-fe-assignment](https://github.com/namanalagh783/zorvyn-fe-assignment)]
+
+---
+
+## Overview
+
+The goal was to build something that feels like a real product — data-focused, readable, and intuitive — rather than a flashy UI with unnecessary decoration. Design decisions were kept intentionally simple: neutral colors, consistent spacing, and clear typography so the financial data stays front and center.
 
 ---
 
 ## Tech Stack
 
 - **React** (Vite)
-- **Tailwind CSS**
-- **Recharts** (for charts)
-- **React Context API** (state management)
+- **Tailwind CSS** — utility-first styling
+- **Recharts** — charts and data visualization
+- **React Router DOM** — client-side routing
+- **React Context API** — global state management
+- **localStorage** — data persistence across sessions
+
+---
+
+## Features
+
+### Dashboard
+- Summary cards showing Total Balance, Total Income, Total Expenses, and Savings Rate
+- Balance Trend line chart across the last 6 months
+- Spending Breakdown donut chart by category
+
+### Transactions
+- Full transaction list with Date, Description, Category, Type, and Amount
+- Search by description
+- Filter by category and transaction type (Income / Expense)
+- Sort by date or amount
+- Income shown in green, expenses in red
+- Admin can add new transactions and edit existing ones with a pre-populated form
+
+### Insights
+- Highest spending category with total amount
+- Month-over-month expense comparison
+- Biggest single expense
+- Income vs Expense ratio for the current month
+- Average transaction value
+
+### Role Based UI
+A role switcher in the topbar lets you toggle between two roles:
+
+| Role | Access |
+|------|--------|
+| Viewer | Read-only. Can view all data but no add/edit controls are shown. |
+| Admin | Full access. Can add new transactions and edit existing ones. |
+
+This simulates a scenario where you might share your dashboard with someone (e.g. a financial advisor) without giving them edit access. No backend or authentication is required — role is managed via React Context.
+
+### Responsiveness
+- Sidebar collapses to a hamburger menu on mobile
+- Summary cards stack vertically on small screens
+- Charts adapt using Recharts ResponsiveContainer
+- Transaction table scrolls horizontally on mobile
+
+---
+
+## State Management
+
+Managed via React Context API with two contexts:
+
+- **AppContext** — holds the transactions array, active filters, and sort state. All pages derive their data from this single source of truth, so adding or editing a transaction instantly reflects across the dashboard, insights, and transactions table.
+- **RoleContext** — holds the current active role and controls conditional rendering of admin-only UI elements.
+
+localStorage is used to persist transactions across page refreshes. On load, the app checks localStorage first and falls back to mock data if nothing is stored.
+
+---
+
+## Mock Data
+
+Located in `src/data/mockData.js`. Contains 25+ realistic transactions across 6 months with categories including Food, Transport, Shopping, Utilities, Entertainment, Salary, and Freelance. All amounts are in INR (₹).
+
+---
+
+## Design Decisions
+
+- **No gradients, no glassmorphism, no decorative shadows** — cards use a simple white background with a 1px gray border
+- **5 color palette** — off-white background, white cards, one blue accent, green for income, red for expenses
+- **Font:** Inter — clean and readable at all sizes
+- Inspired by Stripe Dashboard — structured, professional, and data-first
+
+---
+
+## Setup Instructions
+
+```bash
+# Clone the repository
+git clone <repo-url>
+cd finance-dashboard
+
+# Install dependencies
+npm install
+
+# Start the development server
+npm run dev
+```
+
+Open `http://localhost:5173` in your browser.
 
 ---
 
@@ -44,138 +139,3 @@ src/
 ├── App.jsx
 └── main.jsx
 ```
-
----
-
-## Design System
-
-**Philosophy:** Data-first, minimal, no decorative elements. Inspired by Stripe Dashboard.
-
-### Colors
-- Background: `#F9FAFB`
-- Card background: `#FFFFFF`
-- Card border: `1px solid #E5E7EB`
-- Primary accent: `#2563EB`
-- Body text: `#111827`
-- Muted / label text: `#6B7280`
-- Income green: `#16A34A`
-- Expense red: `#DC2626`
-
-### Typography
-- Font: Inter (Google Fonts)
-- Page titles: `text-xl font-semibold text-gray-900`
-- Card labels: `text-sm text-gray-500`
-- Card values: `text-2xl font-semibold text-gray-900`
-
-### Cards
-- White background, `rounded-xl`, `border border-gray-200`
-- No box shadows, no gradients, no glassmorphism
-- Consistent `p-5` padding
-
----
-
-## Pages and Features
-
-### 1. Dashboard (`/`)
-- **Summary Cards Row:** Total Balance, Total Income, Total Expenses, Savings Rate
-- **Balance Trend Chart:** Line chart showing balance over the last 6 months (Recharts `LineChart`)
-- **Spending Breakdown Chart:** Donut/Pie chart showing spending by category (Recharts `PieChart`)
-- All data sourced from `mockData.js`
-
-### 2. Transactions (`/transactions`)
-- Table showing: Date, Description, Category, Type (Income/Expense), Amount
-- Income amounts in green, expense amounts in red
-- **Search:** Filter by description keyword
-- **Filter:** By category (dropdown) and by type (Income / Expense)
-- **Sort:** By date or amount (ascending/descending)
-- **Admin only:** "Add Transaction" button opens a modal form to add a new transaction
-- **Admin only:** Edit icon on each row to edit a transaction inline or via modal
-- Empty state UI when no transactions match filters
-
-### 3. Insights (`/insights`)
-- Highest spending category (with amount)
-- Month-over-month comparison (current vs previous month expenses)
-- Biggest single expense
-- Income vs Expense ratio for current month
-- Simple text-based insight cards, clean layout
-
----
-
-## Role Based UI
-
-A **Role Switcher dropdown** in the Topbar lets users toggle between:
-
-| Role   | Permissions                                      |
-|--------|--------------------------------------------------|
-| Viewer | Read-only. Can view dashboard, transactions, insights. No add/edit controls visible. |
-| Admin  | Full access. Can add new transactions, edit existing ones. |
-
-- Role is stored in React Context
-- No backend or authentication required
-- UI elements conditionally render based on active role
-
----
-
-## State Management
-
-Managed via **React Context API** with two contexts:
-
-- `AppContext` — holds transactions array, filter state, sort state
-- `RoleContext` — holds current active role (viewer / admin)
-
-Actions:
-- Add transaction
-- Edit transaction
-- Set filters (category, type, search query)
-- Set sort (field, direction)
-- Switch role
-
----
-
-## Mock Data
-
-Located in `src/data/mockData.js`. Contains:
-- ~25 realistic transactions across 6 months
-- Categories: Food, Transport, Shopping, Utilities, Entertainment, Salary, Freelance
-- Mix of income and expense types
-- Realistic amounts in INR (₹)
-
----
-
-## Responsive Design
-
-- Sidebar collapses to bottom nav or hamburger on mobile
-- Summary cards stack vertically on small screens
-- Charts resize using Recharts `ResponsiveContainer`
-- Transaction table scrolls horizontally on mobile
-
----
-
-## Optional Enhancements (if time permits)
-- [ ] Dark mode toggle
-- [ ] LocalStorage persistence for transactions
-- [ ] CSV export for transactions
-
----
-
-## Setup Instructions
-
-```bash
-# Clone the repo
-git clone <repo-url>
-cd finance-dashboard
-
-# Install dependencies
-npm install
-
-# Start dev server
-npm run dev
-```
-
-Open `http://localhost:5173` in your browser.
-
----
-
-## Approach
-
-The goal was to keep the UI clean and data-focused rather than decorative. Layouts were kept grid-based and consistent. State is intentionally simple — no Redux or Zustand needed at this scale, Context API is sufficient and keeps the code readable. Mock data was designed to produce meaningful insights rather than random numbers.
